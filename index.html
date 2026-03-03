@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 4th Anniversary, My Wanja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --soft-pink: #fce4ec;
+            --text-color: #4a4a4a;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-image: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Hearts Background --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 20px;
+            color: rgba(233, 30, 99, 0.4);
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Glitter Effect --- */
+        .glitter {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: twinkle 1.5s ease-in-out infinite;
+            z-index: 9999;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- Page 1: Intro & Story --- */
+        #intro-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            transition: opacity 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 2s ease;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #880e4f;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+            max-width: 700px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            border: 2px solid white;
+            position: relative;
+        }
+
+        /* Decorative corners for the card */
+        .story-card::before, .story-card::after {
+            content: '❤';
+            position: absolute;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+        .story-card::before { top: 10px; left: 15px; }
+        .story-card::after { bottom: 10px; right: 15px; }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #e91e63, #ff4081);
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.5);
+            font-weight: bold;
+            position: relative;
+            z-index: 20;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.7);
+        }
+
+        /* --- Page 2: Gallery --- */
+        #gallery-page {
+            display: none; /* Hidden by default */
+            padding: 3rem 2rem;
+            padding-bottom: 5rem;
+            animation: fadeIn 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: rotate(0deg);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ffe0e9;
+        }
+
+        /* Random slight rotation for a scrapbook feel */
+        .photo-frame:nth-child(odd) { transform: rotate(-3deg); }
+        .photo-frame:nth-child(even) { transform: rotate(3deg); }
+
+        .photo-frame:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 50;
+            box-shadow: 0 20px 40px rgba(233, 30, 99, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .story-card { padding: 2rem; }
+            .photo-frame img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- PAGE 1: THE STORY -->
+    <section id="intro-page">
+        <h1>Happy 4th Anniversary</h1>
+        <p class="subtitle">To my beautiful Susan Wanja</p>
+
+        <div class="story-card">
+            <p>
+                My Dearest <span class="highlight">MY WANJA</span>,
+            </p>
+            <br>
+            <p>
+                Four years ago, I didn't know that my life was about to change forever. Looking back at us, I see a beautiful tapestry of moments that have shaped who we are.
+            </p>
+            <br>
+            <p>
+                Do you remember the very first time you cooked for me? Those <span class="highlight">mashed potatoes</span> were so sweet and delicious, but looking back, I realize it was the love you poured into them that made them taste like heaven.
+            </p>
+            <br>
+            <p>
+                We've shared so much since then. From our first intimate night together where we truly became one, to the quiet, peaceful Sundays spent <span class="highlight">going to church together</span>.
+            </p>
+            <br>
+            <p>
+                We aren't perfect. We've had our fights and our disagreements, but even those moments taught us how to grow and hold on tighter. Through every happy moment and every challenge, my love for you has only grown stronger.
+            </p>
+            <br>
+            <p>
+                Today, as we celebrate 4 years, I am thinking about our future. My biggest plan is simply <span class="highlight">staying together</span>, building a home, and growing old with you by my side.
+            </p>
+            <br>
+            <p>
+                I love you, Wanja.
+            </p>
+        </div>
+
+        <button class="btn" onclick="showGallery()">View Our Memories ✨</button>
+    </section>
+
+    <!-- PAGE 2: THE GALLERY -->
+    <section id="gallery-page">
+        <div class="gallery-header">
+            <h2>Us Through The Years</h2>
+            <p>4 Years of Love & Magic</p>
+        </div>
+
+        <div class="photo-grid">
+            <!-- Your 10 Beautiful Photos -->
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772566478/IMG_20260104_172704_778_2_z4nlyn.jpg" alt="Our Memory 1"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772566234/IMG_20251229_130040_970_1_y2geku.jpg" alt="Our Memory 2"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565785/IMG_1045_cw1wta.jpg" alt="Our Memory 3"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565785/Snapchat-410010071_i52tkr.jpg" alt="Our Memory 4"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565785/Snapchat-2081714571_hqf3ok.jpg" alt="Our Memory 5"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565785/IMG_1058_fmbai1.jpg" alt="Our Memory 6"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565784/Snapchat-881245168_oqgrwf.jpg" alt="Our Memory 7"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565784/Snapchat-593119042_d2z59g.jpg" alt="Our Memory 8"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565784/Snapchat-1911073017_e4iwap.jpg" alt="Our Memory 9"></div>
+            <div class="photo-frame"><img src="https://res.cloudinary.com/dusyocxzs/image/upload/v1772565784/Snapchat-1678702933_pybpgw.jpg" alt="Our Memory 10"></div>
+        </div>
+
+        <button class="back-btn" onclick="showIntro()">Back to Letter</button>
+    </section>
+
+    <script>
+        // --- 1. Floating Hearts Logic ---
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤', '💖', '💕', '💗', '✨'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Randomize position and size
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                
+                container.appendChild(heart);
+
+                // Remove heart after animation to prevent memory leak
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 300); // Create a new heart every 300ms
+        }
+
+        // --- 2. Glitter Effect Logic ---
+        document.addEventListener('mousemove', function(e) {
+            const glitter = document.createElement('div');
+            glitter.classList.add('glitter');
+            document.body.appendChild(glitter);
+
+            glitter.style.left = e.pageX + 'px';
+            glitter.style.top = e.pageY + 'px';
+            
+            // Randomize glitter color slightly
+            const colors = ['#ffeb3b', '#ffffff', '#e91e63', '#00bcd4'];
+            glitter.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            setTimeout(() => {
+                glitter.remove();
+            }, 1500);
+        });
+
+        // --- 3. Page Navigation ---
+        function showGallery() {
+            const intro = document.getElementById('intro-page');
+            const gallery = document.getElementById('gallery-page');
+            
+            intro.style.opacity = '0';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                gallery.style.display = 'block';
+                void gallery.offsetWidth; 
+                gallery.style.opacity = '1';
+                window.scrollTo(0,0);
+            }, 1000);
+        }
+
+        function showIntro() {
+            const intro = document.getElementById('intro-page');
+            const gallery = document.getElementById('gallery-page');
+            
+            gallery.style.opacity = '0';
+            
+            setTimeout(() => {
+                gallery.style.display = 'none';
+                intro.style.display = 'flex';
+                void intro.offsetWidth;
+                intro.style.opacity = '1';
+                window.scrollTo(0,0);
+            }, 1000);
+        }
+
+        // Initialize Hearts on Load
+        createHearts();
+
+    </script>
+</body>
+</html>
